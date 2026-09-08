@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "slime-chunk-finder",
+  "productName": "Slime Chunk Finder",
   "version": "0.1.0",
   "identifier": "io.github.harry-jing.slime-chunk-finder",
   "build": {
@@ -12,13 +12,22 @@
   "app": {
     "windows": [
       {
-        "title": "slime-chunk-finder",
-        "width": 800,
-        "height": 600
+        "title": "Slime Chunk Finder",
+        "width": 1100,
+        "height": 760,
+        "minWidth": 360,
+        "minHeight": 480
       }
     ],
     "security": {
-      "csp": null
+      "capabilities": ["default"],
+      "csp": {
+        "default-src": "'self'",
+        "connect-src": "ipc: http://ipc.localhost",
+        "font-src": "'self' data:",
+        "img-src": "'self' blob: data:",
+        "style-src": "'self' 'unsafe-inline'"
+      }
     }
   },
   "bundle": {

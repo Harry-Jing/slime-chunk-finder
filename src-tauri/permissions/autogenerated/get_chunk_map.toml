@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-get-chunk-map"
+description = "Enables the get_chunk_map command without any pre-configured scope."
+commands.allow = ["get_chunk_map"]
+
+[[permission]]
+identifier = "deny-get-chunk-map"
+description = "Denies the get_chunk_map command without any pre-configured scope."
+commands.deny = ["get_chunk_map"]
