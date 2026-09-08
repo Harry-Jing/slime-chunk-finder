@@ -1,0 +1,24 @@
+{
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "package.json": "pnpm-lock.yaml, pnpm-workspace.yaml, .npmrc, .eslint*, eslint*, .prettier*, prettier*, .editorconfig, commitlint*, lefthook*",
+    "tsconfig.json": "tsconfig.*.json, components.d.ts",
+    "vite.config.*": "vitest.config.*",
+    "Cargo.toml": "Cargo.lock"
+  },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "never"
+  },
+  "editor.quickSuggestions": {
+    "strings": "on"
+  },
+  "eslint.format.enable": false,
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "js/ts.tsdk.path": "./node_modules/typescript/lib",
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  "tailwindCSS.classAttributes": ["class", "ui"]
+}

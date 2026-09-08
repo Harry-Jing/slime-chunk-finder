@@ -1,32 +1,50 @@
-import { defineConfig } from "vite";
+import { defineConfig, type ServerOptions } from "vite";
 import vue from "@vitejs/plugin-vue";
-// @ts-expect-error type error without @types/node package
+import ui from "@nuxt/ui/vite";
 import process from "node:process";
-const host = process.env.TAURI_DEV_HOST;
 
-// https://vite.dev/config/
-export default defineConfig(() => ({
-  plugins: [vue()],
+// `tauri android dev` / `tauri ios dev` set TAURI_DEV_HOST so the device can
+// reach the Vite dev server over the network.
+const host = process.env["TAURI_DEV_HOST"];
 
-  // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
-  //
-  // 1. prevent Vite from obscuring rust errors
-  clearScreen: false,
-  // 2. tauri expects a fixed port, fail if that port is not available
-  server: {
-    port: 1420,
-    strictPort: true,
-    host: host || false,
-    hmr: host
-      ? {
-          protocol: "ws",
-          host,
-          port: 1421,
-        }
-      : undefined,
-    watch: {
-      // 3. tell Vite to ignore watching `src-tauri`
-      ignored: ["**/src-tauri/**"],
-    },
+const server: ServerOptions = {
+  // Must match `build.devUrl` in `src-tauri/tauri.conf.json`.
+  port: 1420,
+  strictPort: true,
+  host: host ?? false,
+  watch: {
+    ignored: ["**/src-tauri/**"],
   },
-}));
+};
+
+if (host) {
+  server.hmr = {
+    protocol: "ws",
+    host,
+    port: 1421,
+  };
+}
+
+export default defineConfig({
+  plugins: [
+    vue(),
+    ui({
+      autoImport: false,
+      components: {
+        dirs: [],
+      },
+      icon: {
+        clientBundle: {
+          scan: {
+            globInclude: ["src/**/*.{vue,ts}"],
+          },
+          sizeLimitKb: 32,
+        },
+      },
+    }),
+  ],
+
+  // Keep Rust/Tauri errors visible in the same terminal.
+  clearScreen: false,
+  server,
+});
