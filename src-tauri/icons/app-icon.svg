@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Source for `pnpm tauri icon src-tauri/icons/app-icon.svg`: a slime face. -->
+  <rect x="48" y="48" width="928" height="928" rx="208" fill="#4fa83e"/>
+  <rect x="176" y="176" width="672" height="672" rx="136" fill="#7ed163"/>
+  <rect x="336" y="392" width="112" height="112" fill="#1c3a17"/>
+  <rect x="576" y="392" width="112" height="112" fill="#1c3a17"/>
+  <rect x="464" y="568" width="96" height="72" fill="#1c3a17"/>
+</svg>
